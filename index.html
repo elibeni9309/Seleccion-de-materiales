@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matriz de Selección de Materiales — Ingeniería Mecánica</title>
+<style>
+:root{--bg:#0b1120;--bg2:#131b2e;--bg3:#1a2340;--bg3h:#1f2b4a;--bgi:#0f1729;--cm:#3b82f6;--cmb:rgba(59,130,246,.12);--cp:#10b981;--cpb:rgba(16,185,129,.12);--cc:#f59e0b;--ccb:rgba(245,158,11,.12);--co:#a855f7;--cob:rgba(168,85,247,.12);--ce:#f97316;--ceb:rgba(249,115,22,.12);--t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;--ac:#3b82f6;--acg:rgba(59,130,246,.25);--ok:#10b981;--warn:#f59e0b;--err:#ef4444;--bd:#1e293b;--bdh:#334155;--r:8px;--rm:12px;--rl:16px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+.app{max-width:1280px;margin:0 auto;padding:16px}
+.hdr{text-align:center;padding:36px 16px 24px;position:relative}
+.hdr::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:280px;background:radial-gradient(ellipse,var(--acg),transparent 70%);pointer-events:none}
+.badge{display:inline-block;padding:4px 14px;background:var(--cmb);border:1px solid rgba(59,130,246,.3);border-radius:100px;font-size:10px;font-weight:700;color:var(--ac);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.hdr h1{font-size:clamp(22px,4.5vw,38px);font-weight:800;line-height:1.15;margin-bottom:10px;background:linear-gradient(135deg,#f1f5f9,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{font-size:14px;color:var(--t2);max-width:640px;margin:0 auto}
+.tabs{display:flex;gap:3px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rl);padding:3px;margin:20px auto;max-width:750px;overflow-x:auto}
+.tab{flex:1;padding:9px 12px;border:none;background:0;color:var(--t3);font-size:12px;font-weight:600;border-radius:var(--rm);cursor:pointer;transition:.2s;white-space:nowrap;font-family:inherit}
+.tab:hover{color:var(--t2);background:rgba(255,255,255,.03)}
+.tab.active{background:var(--ac);color:#fff;box-shadow:0 2px 8px var(--acg)}
+.pnl{display:none;animation:fi .3s ease}.pnl.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.st{font-size:18px;font-weight:700;margin-bottom:4px}
+.sd{font-size:12px;color:var(--t3);margin-bottom:16px}
+.btn{padding:7px 16px;border:none;border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+.bp{background:var(--ac);color:#fff}.bp:hover{background:#2563eb}.bp:disabled{opacity:.35;cursor:not-allowed}
+.bs{background:rgba(255,255,255,.06);color:var(--t2);border:1px solid var(--bd)}.bs:hover{border-color:var(--bdh);color:var(--t1)}
+.bw{background:var(--warn);color:#000}.bw:hover{background:#d97706}
+.cflt{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.cfb{padding:5px 12px;border-radius:100px;border:1px solid var(--bd);background:0;color:var(--t2);font-size:11px;font-weight:500;cursor:pointer;transition:.2s;font-family:inherit}
+.cfb:hover{border-color:var(--bdh)}.cfb.active{background:var(--ac);border-color:var(--ac);color:#fff}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rm);margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.sbar .sc{font-size:12px;color:var(--t2)}.sbar .sc strong{color:var(--ac)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mc{background:var(--bg3);border:2px solid var(--bd);border-radius:var(--rl);cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mc[data-c="metal"]::before{background:var(--cm)}.mc[data-c="polymer"]::before{background:var(--cp)}.mc[data-c="ceramic"]::before{background:var(--cc)}.mc[data-c="composite"]::before{background:var(--co)}.mc[data-c="everyday"]::before{background:var(--ce)}
+.mc:hover{border-color:var(--bdh);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.mc.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 4px 16px var(--acg)}
+.mc.sel::after{content:'✓';position:absolute;top:8px;right:10px;width:22px;height:22px;background:var(--ac);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.mc-top{display:flex;align-items:center;gap:10px;padding:14px 14px 0}
+.mc-ico{width:40px;height:40px;border-radius:var(--rm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mc[data-c="metal"] .mc-ico{background:var(--cmb)}.mc[data-c="polymer"] .mc-ico{background:var(--cpb)}.mc[data-c="ceramic"] .mc-ico{background:var(--ccb)}.mc[data-c="composite"] .mc-ico{background:var(--cob)}.mc[data-c="everyday"] .mc-ico{background:var(--ceb)}
+.mc-nm{font-size:14px;font-weight:700}
+.mc-ct{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:2px 6px;border-radius:3px;display:inline-block;margin-top:2px}
+.mc[data-c="metal"] .mc-ct{background:var(--cmb);color:var(--cm)}.mc[data-c="polymer"] .mc-ct{background:var(--cpb);color:var(--cp)}.mc[data-c="ceramic"] .mc-ct{background:var(--ccb);color:var(--cc)}.mc[data-c="composite"] .mc-ct{background:var(--cob);color:var(--co)}.mc[data-c="everyday"] .mc-ct{background:var(--ceb);color:var(--ce)}
+.mc-body{padding:10px 14px 14px}
+.mc-desc{font-size:11px;color:var(--t3);line-height:1.5;margin-bottom:10px}
+.pb-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.pb-lbl{font-size:9px;color:var(--t3);width:72px;flex-shrink:0;text-transform:uppercase;letter-spacing:.3px;font-weight:600}
+.pb-trk{flex:1;height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.pb-fill{height:100%;border-radius:3px;transition:width .5s}
+.pb-val{font-size:10px;font-weight:600;color:var(--t2);width:55px;text-align:right;flex-shrink:0}
+.mc-toggle{font-size:11px;color:var(--ac);cursor:pointer;font-weight:600;display:flex;align-items:center;gap:4px;margin-top:6px;background:0;border:0;font-family:inherit;padding:0}
+.mc-toggle:hover{text-decoration:underline}
+.mc-detail{display:none;padding:0 14px 14px;border-top:1px solid var(--bd);margin-top:8px}
+.mc-detail.show{display:block}
+.mc-detail h5{font-size:11px;color:var(--ac);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 6px;font-weight:700}
+.dt-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.dt-item{padding:5px 7px;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.03)}
+.dt-item .dl{font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.dt-item .dv{font-size:11px;font-weight:600;color:var(--t1)}
+.proc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.proc-tag{font-size:9px;padding:2px 7px;border-radius:4px;font-weight:600}
+.proc-tag.bajo{background:rgba(16,185,129,.15);color:var(--ok)}
+.proc-tag.medio{background:rgba(245,158,11,.15);color:var(--warn)}
+.proc-tag.alto{background:rgba(239,68,68,.15);color:var(--err)}
+.proc-tag.na{background:rgba(255,255,255,.04);color:var(--t3)}
+.tip{position:relative;cursor:help;display:inline-flex;align-items:center;gap:3px}
+.tip .tt{visibility:hidden;width:220px;background:#1e293b;color:var(--t2);text-align:left;border-radius:8px;padding:8px 10px;position:absolute;z-index:100;bottom:125%;left:50%;transform:translateX(-50%);font-size:10px;line-height:1.5;font-weight:400;box-shadow:0 4px 16px rgba(0,0,0,.4);border:1px solid var(--bdh);pointer-events:none;opacity:0;transition:.2s}
+.tip:hover .tt{visibility:visible;opacity:1}
+.fbox{padding:14px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:var(--rm);margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.8}
+.fbox code{font-family:'Courier New',monospace;color:var(--ac);font-weight:600}
+.cr-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.cr-row{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rm);flex-wrap:wrap}
+.cr-info{flex:1;min-width:140px}.cr-info h4{font-size:13px;font-weight:600;margin-bottom:1px;display:flex;align-items:center;gap:4px}.cr-info p{font-size:10px;color:var(--t3)}
+.cr-type{padding:3px 8px;border-radius:100px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.cr-type.max{background:rgba(16,185,129,.15);color:var(--ok)}.cr-type.min{background:rgba(239,68,68,.15);color:var(--err)}
+.wi{width:80px;padding:6px 8px;background:var(--bgi);border:1px solid var(--bd);border-radius:var(--r);color:var(--t1);font-size:13px;font-weight:600;text-align:center;font-family:inherit;transition:.2s}
+.wi:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 2px var(--acg)}
+.rbtn{width:28px;height:28px;border:1px solid var(--bd);background:0;color:var(--t3);border-radius:5px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.rbtn:hover{border-color:var(--err);color:var(--err)}
+.wbar{padding:10px 14px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rm);margin-bottom:12px}
+.wbar-t{display:flex;justify-content:space-between;font-size:12px;color:var(--t2)}.wbar-t strong{font-weight:700}
+.wbar-trk{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-top:6px}
+.wbar-f{height:100%;border-radius:3px;transition:.3s}
+.wbar-f.ok{background:var(--ok)}.wbar-f.warn{background:var(--warn)}.wbar-f.error{background:var(--err)}
+.stress-box{padding:14px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rm);margin-bottom:16px}
+.stress-box h4{font-size:13px;margin-bottom:8px}
+.stress-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+.stress-row label{font-size:11px;color:var(--t3);display:flex;flex-direction:column;gap:3px}
+.stress-row input,.stress-row select{padding:6px 8px;background:var(--bgi);border:1px solid var(--bd);border-radius:var(--r);color:var(--t1);font-size:12px;font-family:inherit;min-width:100px}
+.stress-row input:focus,.stress-row select:focus{outline:0;border-color:var(--ac)}
+.stress-row select option{background:var(--bg2)}
+.via-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;margin-bottom:4px;font-size:12px;font-weight:500}
+.via-item.pass{background:rgba(16,185,129,.08);color:var(--ok)}
+.via-item.fail{background:rgba(239,68,68,.08);color:var(--err)}
+.calc-box{padding:16px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);margin-top:12px}
+.calc-box h4{font-size:14px;margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.calc-grid label{font-size:11px;color:var(--t3);display:flex;flex-direction:column;gap:3px}
+.calc-grid input,.calc-grid select{padding:7px 10px;background:var(--bgi);border:1px solid var(--bd);border-radius:var(--r);color:var(--t1);font-size:12px;font-family:inherit}
+.calc-grid input:focus,.calc-grid select:focus{outline:0;border-color:var(--ac)}
+.calc-grid select option{background:var(--bg2)}
+.calc-result{padding:12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.12);border-radius:var(--rm);font-size:12px;color:var(--t2);line-height:1.7;margin-top:10px}
+.calc-result code{color:var(--ac);font-weight:600;font-family:'Courier New',monospace}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.pod-card{padding:18px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);text-align:center;position:relative;overflow:hidden}
+.pod-card.first{border-color:var(--ok);box-shadow:0 0 20px rgba(16,185,129,.12)}
+.pod-card.first::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ok),#34d399)}
+.pod-rank{font-size:26px;font-weight:800;margin-bottom:2px}
+.pod-card.first .pod-rank{color:var(--ok)}.pod-card.second .pod-rank{color:var(--ac)}.pod-card.third .pod-rank{color:var(--warn)}
+.pod-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.pod-score{font-size:22px;font-weight:800;margin-bottom:1px}
+.pod-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px}
+.chart-c{padding:16px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);margin-bottom:20px}
+.chart-t{font-size:13px;font-weight:700;margin-bottom:12px}
+.cb-row{display:grid;grid-template-columns:110px 1fr 50px;gap:10px;align-items:center;margin-bottom:7px}
+.cb-lbl{font-size:11px;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-trk{height:24px;background:rgba(255,255,255,.04);border-radius:5px;overflow:hidden}
+.cb-fill{height:100%;border-radius:5px;transition:width .5s;min-width:2px}
+.cb-val{font-size:12px;font-weight:700;color:var(--t2)}
+.mx-wrap{overflow-x:auto;margin-bottom:20px;border:1px solid var(--bd);border-radius:var(--rl)}
+.mx-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:550px}
+.mx-tbl thead th{padding:10px 12px;background:var(--bg2);border-bottom:1px solid var(--bd);text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--t3);position:sticky;top:0}
+.mx-tbl thead th:first-child{text-align:left;min-width:120px}
+.mx-tbl tbody td{padding:8px 12px;border-bottom:1px solid var(--bd);text-align:center;color:var(--t2)}
+.mx-tbl tbody td:first-child{text-align:left;font-weight:600;color:var(--t1)}
+.mx-tbl tbody tr:last-child td{border-bottom:0}
+.mx-tbl tbody tr:hover td{background:rgba(255,255,255,.02)}
+.sc-cell{font-weight:700;font-size:14px}.r1{color:var(--ok)}.r2{color:var(--ac)}.r3{color:var(--warn)}
+.nv-note{padding:12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);border-radius:var(--rm);margin-bottom:14px;font-size:12px;color:var(--err);display:none}
+.case{padding:20px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rl);margin-bottom:16px}
+.case h3{font-size:16px;margin-bottom:6px}.case p{font-size:12px;color:var(--t2);line-height:1.7;margin-bottom:8px}
+.case-tag{display:inline-block;padding:2px 8px;background:var(--cob);color:var(--co);border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.add-cr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--bg3);border:1px dashed var(--bd);border-radius:var(--rm);margin-bottom:14px}
+.add-cr input,.add-cr select{padding:6px 10px;background:var(--bgi);border:1px solid var(--bd);border-radius:var(--r);color:var(--t1);font-size:12px;font-family:inherit}
+.add-cr input:focus,.add-cr select:focus{outline:0;border-color:var(--ac)}
+.add-cr select option{background:var(--bg2)}
+@media(max-width:768px){.app{padding:10px}.hdr{padding:24px 10px 16px}.tabs{flex-wrap:nowrap;overflow-x:auto}.tab{font-size:10px;padding:7px 10px}.cgrid{grid-template-columns:1fr}.cr-row{flex-direction:column;align-items:stretch}.cb-row{grid-template-columns:70px 1fr 40px}.podium{grid-template-columns:1fr}.sbar{flex-direction:column;text-align:center}.stress-row{flex-direction:column}.calc-grid{grid-template-columns:1fr}}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bdh);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hdr"><div class="badge">◆ Ingeniería Mecánica — Herramienta de Selección</div><h1>Matriz de Selección<br>de Materiales</h1><p>Selecciona materiales, define criterios con rigor ingenieril, verifica viabilidad por esfuerzo admisible y calcula el material óptimo para tu prototipo.</p></div>
+<div class="tabs"><button class="tab active" onclick="go(0,this)">① Materiales</button><button class="tab" onclick="go(1,this)">② Criterios</button><button class="tab" onclick="go(2,this)">③ Esfuerzos</button><button class="tab" onclick="go(3,this)">④ Resultados</button><button class="tab" onclick="go(4,this)">🎓 Docente</button></div>
+
+<div class="pnl active" id="p0"><h2 class="st">Selecciona materiales candidatos</h2><p class="sd">Haz clic en las cartas. Expande cada una para ver propiedades mecánicas detalladas, fabricabilidad por proceso y propiedades adicionales.</p><div class="cflt" id="cflt"></div><div class="sbar"><span class="sc" id="sc"><strong>0</strong> seleccionados</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn bs" onclick="selAll()">Todos</button><button class="btn bs" onclick="clrSel()">Limpiar</button><button class="btn bp" id="btnN" disabled onclick="go(1)">Continuar →</button></div></div><div class="cgrid" id="cg"></div></div>
+
+<div class="pnl" id="p1"><h2 class="st">Criterios de evaluación y pesos</h2><p class="sd">Incluye variables de ingeniería reales. Los pesos deben sumar 1.00.</p>
+<div class="fbox"><strong>Modelo:</strong> <code>Score_i = Σ(w_j × V_norm_ij)</code><br>Max: <code>V_n=(V-V_min)/(V_max-V_min)</code> · Min: <code>V_n=(V_max-V)/(V_max-V_min)</code><br>Esfuerzo: <code>σ_adm = σ_mat / FS</code> → si <code>σ_apl > σ_adm</code> → ⚠️ No viable</div>
+<div class="cr-list" id="crL"></div>
+<div class="wbar"><div class="wbar-t"><span>Σ pesos:</span><strong id="ws">0.00</strong></div><div class="wbar-trk"><div class="wbar-f" id="wf" style="width:0%"></div></div></div>
+<div class="add-cr"><span style="font-size:12px;color:var(--t3);font-weight:600">+</span><input id="ncn" placeholder="Nombre" style="flex:1;min-width:120px"><select id="nct"><option value="max">Max ↑</option><option value="min">Min ↓</option></select><select id="ncp"></select><button class="btn bs" onclick="addCr()">Agregar</button></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn bs" onclick="go(0)">← Materiales</button><button class="btn bp" onclick="go(2)">Verificar esfuerzos →</button></div></div>
+
+<div class="pnl" id="p2"><h2 class="st">Verificación de esfuerzo admisible</h2><p class="sd">Define condiciones de carga. Materiales que no cumplan σ_apl ≤ σ_adm serán excluidos.</p>
+<div class="stress-box"><h4>Condiciones de carga</h4>
+<div class="stress-row"><label>σ aplicado (MPa)<input type="number" id="sA" value="50" min="0" step="1"></label><label>Factor seguridad (FS)<input type="number" id="sFS" value="2" min="1" step="0.1"></label><label>Tipo esfuerzo<select id="sT"><option value="tension">Tracción</option><option value="compression">Compresión</option><option value="torsion">Torsión</option><option value="fatigue">Fatiga</option><option value="impact">Impacto</option></select></label><label>Temperatura (°C)<input type="number" id="sTemp" value="25"></label><label>Humedad<select id="sHum"><option value="low">Baja</option><option value="med" selected>Media</option><option value="high">Alta</option></select></label></div>
+<button class="btn bp" onclick="chkS()" style="margin-top:6px">⚡ Verificar viabilidad</button>
+<div id="vL" style="margin-top:10px"></div></div>
+<div class="calc-box"><h4>🔧 Calculadora interactiva — Esfuerzo por geometría de pieza</h4><p class="sd">Calcula σ aplicado en piezas mecánicas comunes.</p>
+<div class="calc-grid"><label>Pieza<select id="pcT" onchange="updCalc()"><option value="rod">Barra tracción</option><option value="beam">Viga flexión</option><option value="shaft">Eje torsión</option><option value="column">Columna compresión</option><option value="gear">Engranaje (Lewis)</option></select></label><label>Fuerza (N)<input type="number" id="pcF" value="1000"></label><label id="lL">Longitud (mm)<input type="number" id="pcL" value="500"></label><label id="lD">Sección/diámetro (mm)<input type="number" id="pcD" value="25"></label><label id="lH" style="display:none">Altura sección (mm)<input type="number" id="pcH" value="25"></label></div>
+<button class="btn bp" onclick="calcP()">Calcular σ</button><div class="calc-result" id="cR" style="display:none"></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px"><button class="btn bs" onclick="go(1)">← Criterios</button><button class="btn bp" onclick="doCalc()">Calcular Matriz →</button></div></div>
+
+<div class="pnl" id="p3"><h2 class="st">Resultados</h2><p class="sd">Ranking de materiales viables según ponderación. No viables excluidos automáticamente.</p><div class="podium" id="pod"></div><div class="chart-c"><div class="chart-t">📊 Ranking — Score Ponderado</div><div id="chB"></div></div><h3 style="font-size:14px;margin-bottom:10px">📋 Matriz Detallada</h3><div class="mx-wrap"><table class="mx-tbl" id="mxT"></table></div><div class="nv-note" id="nvN"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="btn bs" onclick="go(2)">← Esfuerzos</button><button class="btn bs" onclick="go(0)">← Materiales</button><button class="btn bp" onclick="expCSV()">📥 CSV</button></div></div>
+
+<div class="pnl" id="p4"><h2 class="st">🎓 Modo Docente</h2><p class="sd">Casos preconfigurados con criterios reales de ingeniería.</p>
+<div class="case"><div class="case-tag">Caso #1</div><h3>🌱 Sistema de Riego Inteligente</h3><p><strong>Condiciones:</strong> Alta humedad, UV, ciclos térmicos, baja carga estructural. Componentes enterrados o al aire libre.</p><p><strong>Criterios:</strong> Corrosión (0.30), Durabilidad (0.25), Costo↓ (0.20), Temp. (0.15), Densidad↓ (0.10)</p><p>σ=5 MPa | FS=3 | Tracción | Temp=40°C | Humedad alta</p><button class="btn bw" onclick="ldCase('riego')">⚡ Cargar caso</button></div>
+<div class="case"><div class="case-tag">Caso #2</div><h3>📦 Sistema Transporte de Carga</h3><p><strong>Condiciones:</strong> Cargas dinámicas, impactos, fatiga. Chasis, ejes, soportes.</p><p><strong>Criterios:</strong> Resistencia (0.30), Young (0.20), Tenacidad (0.20), Costo↓ (0.15), Durabilidad (0.15)</p><p>σ=200 MPa | FS=2.5 | Fatiga | Temp=25°C</p><button class="btn bw" onclick="ldCase('carga')">⚡ Cargar caso</button></div></div>
+</div>
+
+<script>
+/* ============================================================
+   BASE DE DATOS — 20 MATERIALES CON PROPIEDADES REALES
+   ============================================================ */
+const M=[
+{id:"madera",nm:"Madera (Pino)",em:"🪵",cat:"everyday",cl:"Cotidiano",resistance:40,compStrength:35,flexStrength:50,torsionStrength:24,youngMod:12,hardness:"~20 HB",toughness:2,ductility:"Baja (fibras)",rigidity:2,fab:{mecanizado:"bajo",torneado:"medio",fresado:"medio",impresion3d:"na",moldeo:"na",corteManual:"bajo"},density:500,tempResist:1,corrResist:1,cost:1,durability:2,desc:"Compuesto natural celulosa+lignina. Anisótropa. Fácil de trabajar manualmente."},
+{id:"pvc",nm:"PVC",em:"🔌",cat:"polymer",cl:"Polímero",resistance:55,compStrength:70,flexStrength:80,torsionStrength:33,youngMod:3.3,hardness:"Shore D ~80",toughness:3,ductility:"20-40%",rigidity:2,fab:{mecanizado:"bajo",torneado:"bajo",fresado:"bajo",impresion3d:"na",moldeo:"bajo",corteManual:"bajo"},density:1400,tempResist:2,corrResist:5,cost:2,durability:3,desc:"Termoplástico versátil. Aislante eléctrico, resistente a químicos."},
+{id:"aluminio",nm:"Aluminio 6061",em:"✨",cat:"metal",cl:"Metal",resistance:310,compStrength:280,flexStrength:270,torsionStrength:186,youngMod:69,hardness:"95 HB",toughness:4,ductility:"12-17%",rigidity:4,fab:{mecanizado:"bajo",torneado:"bajo",fresado:"bajo",impresion3d:"alto",moldeo:"medio",corteManual:"medio"},density:2700,tempResist:3,corrResist:4,cost:3,durability:4,desc:"Al-Mg-Si FCC. Excelente resistencia/peso. Tratable térmicamente."},
+{id:"carton",nm:"Cartón Corrugado",em:"📦",cat:"everyday",cl:"Cotidiano",resistance:3,compStrength:5,flexStrength:8,torsionStrength:2,youngMod:0.3,hardness:"Muy baja",toughness:1,ductility:"Se desgarra",rigidity:1,fab:{mecanizado:"na",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"na",corteManual:"bajo"},density:250,tempResist:1,corrResist:1,cost:1,durability:1,desc:"Estructura sándwich. Muy ligero, económico, reciclable."},
+{id:"pla",nm:"PLA",em:"🖨️",cat:"polymer",cl:"Polímero",resistance:60,compStrength:65,flexStrength:80,torsionStrength:36,youngMod:3.5,hardness:"Shore D ~83",toughness:2,ductility:"6%",rigidity:2,fab:{mecanizado:"medio",torneado:"medio",fresado:"medio",impresion3d:"bajo",moldeo:"medio",corteManual:"medio"},density:1240,tempResist:1,corrResist:3,cost:2,durability:2,desc:"Biodegradable, ideal FDM. Buen acabado pero frágil (~60°C máx)."},
+{id:"pet",nm:"PET",em:"🧴",cat:"polymer",cl:"Polímero",resistance:70,compStrength:80,flexStrength:90,torsionStrength:42,youngMod:2.8,hardness:"Shore D ~85",toughness:3,ductility:"30-300%",rigidity:2,fab:{mecanizado:"medio",torneado:"medio",fresado:"medio",impresion3d:"medio",moldeo:"bajo",corteManual:"medio"},density:1380,tempResist:2,corrResist:4,cost:2,durability:3,desc:"Semicristalino, transparente, reciclable. Buena barrera a gases."},
+{id:"nylon",nm:"Nylon PA6",em:"🧵",cat:"polymer",cl:"Polímero",resistance:80,compStrength:90,flexStrength:100,torsionStrength:48,youngMod:2.9,hardness:"R120 Rockwell",toughness:4,ductility:"40-80%",rigidity:2,fab:{mecanizado:"bajo",torneado:"bajo",fresado:"bajo",impresion3d:"medio",moldeo:"bajo",corteManual:"medio"},density:1140,tempResist:3,corrResist:4,cost:3,durability:4,desc:"Poliamida con puentes H. Excelente desgaste, baja fricción."},
+{id:"acero",nm:"Acero 1045",em:"🔩",cat:"metal",cl:"Metal",resistance:565,compStrength:565,flexStrength:500,torsionStrength:339,youngMod:205,hardness:"170-210 HB",toughness:4,ductility:"12%",rigidity:5,fab:{mecanizado:"medio",torneado:"medio",fresado:"medio",impresion3d:"alto",moldeo:"alto",corteManual:"alto"},density:7870,tempResist:3,corrResist:2,cost:2,durability:5,desc:"Acero medio carbono 0.45%C. Alta resistencia. Requiere anticorrosión."},
+{id:"vidrio",nm:"Vidrio Sódico-Cálcico",em:"🪟",cat:"ceramic",cl:"Cerámica",resistance:40,compStrength:1000,flexStrength:50,torsionStrength:24,youngMod:70,hardness:"5.5-6 Mohs",toughness:1,ductility:"0% (frágil)",rigidity:4,fab:{mecanizado:"alto",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"medio",corteManual:"medio"},density:2500,tempResist:2,corrResist:5,cost:2,durability:3,desc:"Cerámica amorfa transparente. Muy dura, extremadamente frágil."},
+{id:"polietileno",nm:"Polietileno HDPE",em:"🛍️",cat:"polymer",cl:"Polímero",resistance:30,compStrength:25,flexStrength:20,torsionStrength:18,youngMod:1.1,hardness:"Shore D ~65",toughness:3,ductility:">100%",rigidity:1,fab:{mecanizado:"bajo",torneado:"bajo",fresado:"bajo",impresion3d:"na",moldeo:"bajo",corteManual:"bajo"},density:950,tempResist:2,corrResist:5,cost:1,durability:2,desc:"Mayor producción mundial. Flexible, resistente a químicos, económico."},
+{id:"cobre",nm:"Cobre C11000",em:"🟠",cat:"metal",cl:"Metal",resistance:220,compStrength:220,flexStrength:200,torsionStrength:132,youngMod:117,hardness:"45 HB",toughness:4,ductility:"45%",rigidity:4,fab:{mecanizado:"bajo",torneado:"bajo",fresado:"bajo",impresion3d:"alto",moldeo:"medio",corteManual:"medio"},density:8960,tempResist:3,corrResist:3,cost:4,durability:4,desc:"FCC, máxima conductividad eléctrica. Dúctil, maleable."},
+{id:"fibravidrio",nm:"Fibra de Vidrio GFRP",em:"🔀",cat:"composite",cl:"Compuesto",resistance:250,compStrength:200,flexStrength:350,torsionStrength:150,youngMod:25,hardness:"Barcol ~50",toughness:3,ductility:"2-3%",rigidity:3,fab:{mecanizado:"medio",torneado:"alto",fresado:"medio",impresion3d:"na",moldeo:"bajo",corteManual:"medio"},density:1800,tempResist:3,corrResist:5,cost:3,durability:4,desc:"Vidrio filamentoso en resina. Resistente como metal, ligera como polímero."},
+{id:"papel",nm:"Papel/Cartulina",em:"📄",cat:"everyday",cl:"Cotidiano",resistance:2,compStrength:1,flexStrength:3,torsionStrength:1,youngMod:0.1,hardness:"Muy baja",toughness:1,ductility:"Se desgarra",rigidity:1,fab:{mecanizado:"na",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"na",corteManual:"bajo"},density:750,tempResist:1,corrResist:1,cost:1,durability:1,desc:"Celulosa. Para maquetas y prototipos de concepto."},
+{id:"icopor",nm:"Icopor/EPS",em:"☁️",cat:"everyday",cl:"Cotidiano",resistance:0.3,compStrength:0.15,flexStrength:0.5,torsionStrength:0.2,youngMod:0.005,hardness:"Muy baja",toughness:1,ductility:"Se fragmenta",rigidity:1,fab:{mecanizado:"na",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"bajo",corteManual:"bajo"},density:30,tempResist:1,corrResist:3,cost:1,durability:1,desc:"98% aire. Excelente aislante térmico. Nula capacidad estructural."},
+{id:"silicona",nm:"Silicona",em:"💧",cat:"everyday",cl:"Cotidiano",resistance:8,compStrength:6,flexStrength:5,torsionStrength:5,youngMod:0.005,hardness:"Shore A ~50",toughness:3,ductility:">200%",rigidity:1,fab:{mecanizado:"na",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"bajo",corteManual:"bajo"},density:1150,tempResist:5,corrResist:5,cost:2,durability:3,desc:"Elastómero Si-O. -60 a 230°C. Flexible, impermeable, biocompatible."},
+{id:"mdf",nm:"MDF",em:"🗄️",cat:"composite",cl:"Compuesto",resistance:18,compStrength:20,flexStrength:30,torsionStrength:11,youngMod:3.5,hardness:"Baja",toughness:2,ductility:"Baja",rigidity:2,fab:{mecanizado:"bajo",torneado:"medio",fresado:"bajo",impresion3d:"na",moldeo:"na",corteManual:"bajo"},density:750,tempResist:1,corrResist:1,cost:1,durability:2,desc:"Fibras+resina prensada. Superficie lisa. Económico."},
+{id:"acrilico",nm:"Acrílico PMMA",em:"🔍",cat:"polymer",cl:"Polímero",resistance:70,compStrength:100,flexStrength:110,torsionStrength:42,youngMod:3.1,hardness:"Rockwell M ~95",toughness:2,ductility:"3-5%",rigidity:2,fab:{mecanizado:"bajo",torneado:"medio",fresado:"bajo",impresion3d:"medio",moldeo:"medio",corteManual:"medio"},density:1190,tempResist:2,corrResist:4,cost:3,durability:3,desc:"Transparente 92%. Fácil corte láser. Más resistente que vidrio."},
+{id:"cemento",nm:"Concreto",em:"🧱",cat:"ceramic",cl:"Cerámica",resistance:3,compStrength:40,flexStrength:5,torsionStrength:2,youngMod:30,hardness:"Alta",toughness:1,ductility:"0%",rigidity:4,fab:{mecanizado:"alto",torneado:"na",fresado:"na",impresion3d:"medio",moldeo:"bajo",corteManual:"alto"},density:2300,tempResist:4,corrResist:4,cost:1,durability:5,desc:"Cerámica hidráulica. Excelente compresión, débil tracción."},
+{id:"ligas",nm:"Bandas Elásticas",em:"⭕",cat:"everyday",cl:"Cotidiano",resistance:20,compStrength:2,flexStrength:1,torsionStrength:1,youngMod:0.003,hardness:"Shore A ~40",toughness:2,ductility:">600%",rigidity:1,fab:{mecanizado:"na",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"bajo",corteManual:"bajo"},density:930,tempResist:1,corrResist:2,cost:1,durability:1,desc:"Caucho vulcanizado. Energía elástica Us=½kx²."},
+{id:"foil",nm:"Papel Aluminio",em:"🌟",cat:"everyday",cl:"Cotidiano",resistance:40,compStrength:10,flexStrength:15,torsionStrength:24,youngMod:69,hardness:"Baja (lámina)",toughness:1,ductility:"Permanente",rigidity:1,fab:{mecanizado:"na",torneado:"na",fresado:"na",impresion3d:"na",moldeo:"na",corteManual:"bajo"},density:2700,tempResist:3,corrResist:4,cost:1,durability:1,desc:"Al ~0.02mm. Conductor, reflectivo, moldeable. No estructural."}
+];
+
+const PROPS=[{key:"resistance",label:"Resist. tracción (MPa)",type:"max"},{key:"compStrength",label:"Resist. compresión (MPa)",type:"max"},{key:"flexStrength",label:"Resist. flexión (MPa)",type:"max"},{key:"torsionStrength",label:"Resist. torsión (MPa)",type:"max"},{key:"youngMod",label:"Módulo Young (GPa)",type:"max"},{key:"toughness",label:"Tenacidad (1-5)",type:"max"},{key:"density",label:"Densidad (kg/m³)",type:"min"},{key:"corrResist",label:"Resist. corrosión (1-5)",type:"max"},{key:"tempResist",label:"Resist. temperatura (1-5)",type:"max"},{key:"cost",label:"Costo (1-5)",type:"min"},{key:"durability",label:"Durabilidad (1-5)",type:"max"},{key:"rigidity",label:"Rigidez (1-5)",type:"max"}];
+
+const TIPS={resistance:"Esfuerzo máximo en tracción antes de fractura (MPa).",compStrength:"Esfuerzo máximo en compresión axial (MPa).",flexStrength:"Esfuerzo máximo bajo carga de flexión (MPa).",torsionStrength:"Esfuerzo bajo par torsor (MPa). ≈0.6×σ_tracción en dúctiles.",youngMod:"Módulo de elasticidad E (GPa). Mide rigidez: E=σ/ε.",toughness:"Energía absorbida antes de fractura. Área bajo curva σ-ε.",density:"Masa/volumen (kg/m³). Menor=más ligero.",corrResist:"Resistencia a degradación por humedad, químicos, UV.",tempResist:"Capacidad de mantener propiedades a alta temperatura.",cost:"1=muy económico, 5=costoso.",durability:"Vida útil bajo condiciones normales de servicio.",rigidity:"Derivada de E. Mayor E→mayor rigidez."};
+
+let sel=new Set(),curF=null,nv=new Set(),cc=8;
+let crit=[{id:"c1",name:"Resistencia tracción",prop:"resistance",type:"max",weight:.25},{id:"c2",name:"Módulo Young",prop:"youngMod",type:"max",weight:.15},{id:"c3",name:"Densidad",prop:"density",type:"min",weight:.15},{id:"c4",name:"Resist. corrosión",prop:"corrResist",type:"max",weight:.10},{id:"c5",name:"Costo",prop:"cost",type:"min",weight:.15},{id:"c6",name:"Durabilidad",prop:"durability",type:"max",weight:.10},{id:"c7",name:"Tenacidad",prop:"toughness",type:"max",weight:.10}];
+
+const CC={metal:'var(--cm)',polymer:'var(--cp)',ceramic:'var(--cc)',composite:'var(--co)',everyday:'var(--ce)'};
+const MXR=565;
+
+function go(i,t){document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById('p'+i).classList.add('active');(t||document.querySelectorAll('.tab')[i]).classList.add('active');if(i===1){rCr();fPS()}if(i===2)chkS()}
+
+/* PANEL 0 */
+function rCards(f){const g=document.getElementById('cg');let ms=f?M.filter(m=>m.cat===f):M;
+g.innerHTML=ms.map(m=>{const s=sel.has(m.id)?'sel':'';const c=CC[m.cat];
+const rP=Math.min(m.resistance/MXR*100,100),eP=Math.min(m.youngMod/205*100,100),dP=Math.min(m.density/8960*100,100),fP=Math.min(m.flexStrength/500*100,100);
+const fabHTML=Object.entries(m.fab).map(([k,v])=>{const L={mecanizado:'Mecanizado',torneado:'Torneado',fresado:'Fresado',impresion3d:'Impresión 3D',moldeo:'Moldeo',corteManual:'Corte manual'};const lv=v==='na'?'N/A':v==='bajo'?'Fácil':v==='medio'?'Medio':'Difícil';return`<span class="proc-tag ${v}">${L[k]}: ${lv}</span>`}).join('');
+return`<div class="mc ${s}" data-c="${m.cat}" onclick="tM('${m.id}')">
+<div class="mc-top"><div class="mc-ico">${m.em}</div><div><div class="mc-nm">${m.nm}</div><span class="mc-ct">${m.cl}</span></div></div>
+<div class="mc-body"><p class="mc-desc">${m.desc}</p>
+<div class="pb-row"><span class="pb-lbl">Tracción</span><div class="pb-trk"><div class="pb-fill" style="width:${rP}%;background:${c}"></div></div><span class="pb-val">${m.resistance} MPa</span></div>
+<div class="pb-row"><span class="pb-lbl">Flexión</span><div class="pb-trk"><div class="pb-fill" style="width:${fP}%;background:${c}"></div></div><span class="pb-val">${m.flexStrength} MPa</span></div>
+<div class="pb-row"><span class="pb-lbl">Young</span><div class="pb-trk"><div class="pb-fill" style="width:${eP}%;background:${c}"></div></div><span class="pb-val">${m.youngMod} GPa</span></div>
+<div class="pb-row"><span class="pb-lbl">Densidad</span><div class="pb-trk"><div class="pb-fill" style="width:${dP}%;background:${c}"></div></div><span class="pb-val">${m.density} kg/m³</span></div>
+<button class="mc-toggle" onclick="event.stopPropagation();tD('${m.id}')">▸ Propiedades completas y fabricabilidad</button></div>
+<div class="mc-detail" id="d-${m.id}">
+<h5>⚙️ Propiedades mecánicas</h5><div class="dt-grid">
+<div class="dt-item"><div class="dl">Compresión</div><div class="dv">${m.compStrength} MPa</div></div>
+<div class="dt-item"><div class="dl">Torsión</div><div class="dv">${m.torsionStrength} MPa</div></div>
+<div class="dt-item"><div class="dl">Dureza</div><div class="dv">${m.hardness}</div></div>
+<div class="dt-item"><div class="dl">Tenacidad</div><div class="dv">${'★'.repeat(m.toughness)}${'☆'.repeat(5-m.toughness)}</div></div>
+<div class="dt-item"><div class="dl">Ductilidad</div><div class="dv">${m.ductility}</div></div>
+<div class="dt-item"><div class="dl">Rigidez</div><div class="dv">${'★'.repeat(m.rigidity)}${'☆'.repeat(5-m.rigidity)}</div></div></div>
+<h5>🔧 Fabricabilidad por proceso</h5><div class="proc-tags">${fabHTML}</div>
+<h5>🧪 Condiciones de servicio</h5><div class="dt-grid">
+<div class="dt-item"><div class="dl">Temperatura</div><div class="dv">${'★'.repeat(m.tempResist)}${'☆'.repeat(5-m.tempResist)}</div></div>
+<div class="dt-item"><div class="dl">Corrosión</div><div class="dv">${'★'.repeat(m.corrResist)}${'☆'.repeat(5-m.corrResist)}</div></div>
+<div class="dt-item"><div class="dl">Costo</div><div class="dv">${'$'.repeat(m.cost)}</div></div>
+<div class="dt-item"><div class="dl">Durabilidad</div><div class="dv">${'★'.repeat(m.durability)}${'☆'.repeat(5-m.durability)}</div></div></div>
+</div></div>`}).join('')}
+
+function tD(id){const e=document.getElementById('d-'+id);if(e)e.classList.toggle('show')}
+function tM(id){sel.has(id)?sel.delete(id):sel.add(id);uS();rCards(curF)}
+function selAll(){M.forEach(m=>sel.add(m.id));uS();rCards(curF)}
+function clrSel(){sel.clear();uS();rCards(curF)}
+function uS(){const n=sel.size;document.getElementById('sc').innerHTML=`<strong>${n}</strong> seleccionado${n!==1?'s':''}`;document.getElementById('btnN').disabled=n<2}
+function rCF(){const cs=[{k:null,l:"Todos"},{k:"metal",l:"🔩 Metales"},{k:"polymer",l:"🧬 Polímeros"},{k:"ceramic",l:"🧱 Cerámicas"},{k:"composite",l:"🔀 Compuestos"},{k:"everyday",l:"🏠 Cotidiano"}];
+document.getElementById('cflt').innerHTML=cs.map(c=>`<button class="cfb ${curF===c.k?'active':''}" onclick="fC(${c.k?`'${c.k}'`:'null'})">${c.l}</button>`).join('')}
+function fC(c){curF=c;rCF();rCards(c)}
+
+/* PANEL 1: CRITERIOS */
+function rCr(){document.getElementById('crL').innerHTML=crit.map((c,i)=>`<div class="cr-row"><div class="cr-info"><h4>${c.name} <span class="tip" style="font-size:10px;color:var(--t3)">ⓘ<span class="tt">${TIPS[c.prop]||'Propiedad del material.'}</span></span></h4><p>${c.prop} · ${c.type==='max'?'Mayor=mejor':'Menor=mejor'}</p></div><span class="cr-type ${c.type}">${c.type==='max'?'↑ Max':'↓ Min'}</span><input type="number" class="wi" value="${c.weight}" min="0" max="1" step="0.01" onchange="uW(${i},this.value)" onfocus="this.select()"><button class="rbtn" onclick="rmC(${i})">×</button></div>`).join('');uWB()}
+function uW(i,v){crit[i].weight=parseFloat(v)||0;uWB()}
+function uWB(){const s=crit.reduce((a,c)=>a+c.weight,0);document.getElementById('ws').textContent=s.toFixed(2);const f=document.getElementById('wf');f.style.width=Math.min(s*100,100)+'%';f.className='wbar-f '+(Math.abs(s-1)<.005?'ok':s>1?'error':'warn')}
+function rmC(i){crit.splice(i,1);rCr()}
+function fPS(){document.getElementById('ncp').innerHTML=PROPS.map(p=>`<option value="${p.key}">${p.label}</option>`).join('')}
+function addCr(){const n=document.getElementById('ncn').value.trim(),t=document.getElementById('nct').value,p=document.getElementById('ncp').value;if(!n){alert('Nombre requerido');return}crit.push({id:'c'+cc++,name:n,prop:p,type:t,weight:0});document.getElementById('ncn').value='';rCr()}
+
+/* PANEL 2: ESFUERZOS */
+function chkS(){const sA=parseFloat(document.getElementById('sA').value)||0,fs=parseFloat(document.getElementById('sFS').value)||1,sT=document.getElementById('sT').value;
+const ms=M.filter(m=>sel.has(m.id)),list=document.getElementById('vL');
+if(!ms.length){list.innerHTML='<p style="font-size:12px;color:var(--t3)">Selecciona materiales primero.</p>';return}
+nv.clear();
+const pm={tension:'resistance',compression:'compStrength',torsion:'torsionStrength',fatigue:'resistance',impact:'toughness'};
+const prop=pm[sT],isImpact=sT==='impact';
+list.innerHTML=ms.map(m=>{let sm=m[prop]||0;
+if(sT==='fatigue')sm*=0.5;
+if(isImpact){const ok=sm>=3;if(!ok)nv.add(m.id);return`<div class="via-item ${ok?'pass':'fail'}"><span style="font-size:14px">${ok?'✅':'⚠️'}</span>${m.em} ${m.nm}: Tenacidad=${sm}/5 → ${ok?'Viable':'NO VIABLE'}</div>`}
+const sa=sm/fs,ok=sA<=sa;if(!ok)nv.add(m.id);
+return`<div class="via-item ${ok?'pass':'fail'}"><span style="font-size:14px">${ok?'✅':'⚠️'}</span>${m.em} ${m.nm}: σ_adm=${sm.toFixed(0)}/${fs}=${sa.toFixed(1)} MPa → ${ok?`✓ (${sA}≤${sa.toFixed(1)})`:`⚠️ NO VIABLE (${sA}>${sa.toFixed(1)})`}</div>`}).join('')}
+
+function updCalc(){const t=document.getElementById('pcT').value;document.getElementById('lH').style.display=t==='beam'?'':'none'}
+function calcP(){const t=document.getElementById('pcT').value,F=parseFloat(document.getElementById('pcF').value)||0,L=parseFloat(document.getElementById('pcL').value)||1,D=parseFloat(document.getElementById('pcD').value)||1,H=parseFloat(document.getElementById('pcH').value)||D;
+const r=document.getElementById('cR');r.style.display='block';let s,f,ex;
+if(t==='rod'){const A=Math.PI/4*D*D;s=F/A;f=`σ=F/A=${F}/(π/4×${D}²)=<strong>${s.toFixed(2)} MPa</strong>`;ex='Barra, tirante, cable tensor.'}
+else if(t==='beam'){const Mm=F*L/4,I=D*Math.pow(H,3)/12,c=H/2;s=Mm*c/I;f=`M=F·L/4=${Mm.toFixed(0)} N·mm | I=b·h³/12=${I.toFixed(0)} mm⁴<br>σ=M·c/I=<strong>${s.toFixed(2)} MPa</strong>`;ex='Viga simplemente apoyada, carga central.'}
+else if(t==='shaft'){const T=F*L,J=Math.PI*Math.pow(D,4)/32,c=D/2;s=T*c/J;f=`T=${T.toFixed(0)} N·mm | J=π·D⁴/32=${J.toFixed(0)} mm⁴<br>τ=T·c/J=<strong>${s.toFixed(2)} MPa</strong>`;ex='Eje transmisión, cigüeñal.'}
+else if(t==='column'){const A=Math.PI/4*D*D;s=F/A;f=`σ=F/A=<strong>${s.toFixed(2)} MPa</strong> (verificar pandeo Euler para esbeltas)`;ex='Columna, pilar, puntal.'}
+else{s=F/(D*L*0.3);f=`σ_Lewis≈F/(b·m·Y)=${F}/(${D}×${L}×0.3)=<strong>${s.toFixed(2)} MPa</strong>`;ex='Diente engranaje recto (Lewis).'}
+document.getElementById('sA').value=Math.ceil(s);
+r.innerHTML=`<strong>📐 ${ex}</strong><br>${f}<br>→ Copiado a σ aplicado.`}
+
+/* CÁLCULO MATRIZ */
+function calcMx(){const ms=M.filter(m=>sel.has(m.id)&&!nv.has(m.id));
+if(ms.length<1){alert('No hay materiales viables.');return null}
+const ws=crit.reduce((s,c)=>s+c.weight,0);
+if(Math.abs(ws-1)>.02){alert(`Σ pesos=${ws.toFixed(2)}. Debe ser 1.00.`);return null}
+const rng={};crit.forEach(c=>{const v=ms.map(m=>m[c.prop]||0);rng[c.id]={min:Math.min(...v),max:Math.max(...v)}});
+const res=ms.map(mat=>{const nm={};let sc=0;crit.forEach(c=>{const raw=mat[c.prop]||0,{min,max}=rng[c.id];let n=max===min?1:c.type==='max'?(raw-min)/(max-min):(max-raw)/(max-min);nm[c.id]={raw,n};sc+=c.weight*n});return{mat,nm,score:Math.round(sc*10000)/10000}});
+res.sort((a,b)=>b.score-a.score);return{results:res}}
+
+function doCalc(){chkS();const d=calcMx();if(!d)return;
+rPod(d.results);rCh(d.results);rMx(d.results);
+const nvM=M.filter(m=>sel.has(m.id)&&nv.has(m.id)),note=document.getElementById('nvN');
+if(nvM.length){note.style.display='block';note.innerHTML=`⚠️ <strong>${nvM.length} excluido(s)</strong> por σ_apl>σ_adm: ${nvM.map(m=>`${m.em} ${m.nm}`).join(', ')}`}else{note.style.display='none'}
+go(3)}
+
+function rPod(r){const p=document.getElementById('pod'),t=r.slice(0,3),rk=['first','second','third'],md=['🥇','🥈','🥉'];
+p.innerHTML=t.map((x,i)=>`<div class="pod-card ${rk[i]}"><div class="pod-rank">${md[i]}</div><div class="pod-name">${x.mat.em} ${x.mat.nm}</div><div class="pod-score">${(x.score*100).toFixed(1)}%</div><div class="pod-lbl">Score</div></div>`).join('')}
+
+function rCh(r){const c=document.getElementById('chB'),mx=r[0]?.score||1;
+c.innerHTML=r.map(x=>{const p=mx>0?(x.score/mx*100):0;return`<div class="cb-row"><div class="cb-lbl">${x.mat.em} ${x.mat.nm}</div><div class="cb-trk"><div class="cb-fill" style="width:${p}%;background:${CC[x.mat.cat]}"></div></div><div class="cb-val">${(x.score*100).toFixed(1)}%</div></div>`}).join('')}
+
+function rMx(r){const t=document.getElementById('mxT');let h='<thead><tr><th>Material</th>';
+crit.forEach(c=>{h+=`<th>${c.name}<br><small style="font-weight:400;opacity:.6">w=${c.weight}</small></th>`});
+h+='<th>SCORE</th><th>#</th></tr></thead><tbody>';
+r.forEach((x,i)=>{h+=`<tr><td>${x.mat.em} ${x.mat.nm}</td>`;crit.forEach(c=>{const n=x.nm[c.id];h+=`<td><div style="font-size:10px;color:var(--t3)">${n.raw}</div><div style="font-size:11px;font-weight:600">${n.n.toFixed(3)}</div></td>`});
+h+=`<td class="sc-cell ${i<3?'r'+(i+1):''}">${(x.score*100).toFixed(1)}%</td><td style="font-weight:700;color:var(--t3)">${i+1}</td></tr>`});
+h+='</tbody>';t.innerHTML=h}
+
+function expCSV(){const d=calcMx();if(!d)return;let csv='Material,Cat';crit.forEach(c=>csv+=`,${c.name}(raw),${c.name}(norm)`);csv+=',Score,#\n';
+d.results.forEach((r,i)=>{csv+=`"${r.mat.nm}","${r.mat.cl}"`;crit.forEach(c=>{const n=r.nm[c.id];csv+=`,${n.raw},${n.n.toFixed(4)}`});csv+=`,${r.score.toFixed(4)},${i+1}\n`});
+const b=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='matriz_materiales.csv';l.click()}
+
+/* MODO DOCENTE */
+function ldCase(c){sel.clear();nv.clear();
+if(c==='riego'){['pvc','polietileno','pla','silicona','fibravidrio','aluminio'].forEach(x=>sel.add(x));
+crit=[{id:'c1',name:'Resist. corrosión',prop:'corrResist',type:'max',weight:.30},{id:'c2',name:'Durabilidad',prop:'durability',type:'max',weight:.25},{id:'c3',name:'Costo',prop:'cost',type:'min',weight:.20},{id:'c4',name:'Resist. temperatura',prop:'tempResist',type:'max',weight:.15},{id:'c5',name:'Densidad',prop:'density',type:'min',weight:.10}];
+document.getElementById('sA').value=5;document.getElementById('sFS').value=3;document.getElementById('sT').value='tension'}
+else if(c==='carga'){['acero','aluminio','fibravidrio','nylon','cobre','pvc'].forEach(x=>sel.add(x));
+crit=[{id:'c1',name:'Resistencia tracción',prop:'resistance',type:'max',weight:.30},{id:'c2',name:'Módulo Young',prop:'youngMod',type:'max',weight:.20},{id:'c3',name:'Tenacidad',prop:'toughness',type:'max',weight:.20},{id:'c4',name:'Costo',prop:'cost',type:'min',weight:.15},{id:'c5',name:'Durabilidad',prop:'durability',type:'max',weight:.15}];
+document.getElementById('sA').value=200;document.getElementById('sFS').value=2.5;document.getElementById('sT').value='fatigue'}
+uS();rCards(curF);chkS();doCalc()}
+
+document.addEventListener('DOMContentLoaded',()=>{rCF();rCards(null);uS();updCalc()});
+</script>
+</body>
+</html>
